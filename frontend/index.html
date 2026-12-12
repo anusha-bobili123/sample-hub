@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SampleHub — Free Samples & Gift Cards</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">HUB</span>
+    <nav class="nav">
+      <a href="index.html" class="active">Home</a>
+    </nav>
+    <span class="spacer"></span>
+    <div class="right" id="authArea">
+      <a href="login.html" class="btn-login">Log in</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h4>Categories</h4>
+      <ul id="sideCats"><!-- filled from backend --></ul>
+      <div class="side-box">
+        <strong>How It Works</strong>
+        <ol>
+          <li>Create a free account</li>
+          <li>Pick a sample or gift card</li>
+          <li>Hit claim — done!</li>
+        </ol>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="content">
+      <div class="banner">
+        <h2>Fresh samples added every week</h2>
+        <p>Create a free SampleHub account to claim samples and gift cards from brands you love.</p>
+      </div>
+
+      <main id="sections">
+        <p class="loading">Loading samples…</p>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <a href="#">About Us</a>
+    <a href="#">Contact</a>
+    <a href="#">Terms of Service</a>
+    <a href="admin-login.html" style="float:right;">Admin</a>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

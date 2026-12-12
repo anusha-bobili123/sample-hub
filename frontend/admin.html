@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — SampleHub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">HUB</a>
+    <span style="margin-left:10px;opacity:.8;">Admin Dashboard</span>
+    <span class="spacer"></span>
+    <div class="right">
+      <span id="who"></span>
+      <a href="#" id="logout" class="btn-login">Log out</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="stats" id="stats"></div>
+
+    <h3 style="margin:28px 0 12px;">Manage Samples</h3>
+    <div class="panel">
+      <form id="addForm" class="add-form">
+        <input type="text" id="newTitle" placeholder="Sample title" required />
+        <select id="newCategory"></select>
+        <input type="number" id="newRemaining" placeholder="Stock" min="0" value="20" required />
+        <input type="text" id="newIcon" placeholder="Icon (emoji)" value="🎁" maxlength="4" />
+        <button type="submit" class="btn">+ Add sample</button>
+      </form>
+      <div class="msg" id="itemMsg"></div>
+      <div class="table-wrap">
+        <table id="itemsTable">
+          <thead>
+            <tr><th>Icon</th><th>Title</th><th>Category</th><th>Remaining</th><th>Actions</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 style="margin:28px 0 12px;">Recent Activity — who claimed what</h3>
+    <div class="table-wrap">
+      <table id="activityTable">
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Claimed item</th><th>When</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:28px 0 12px;">Customers</h3>
+    <div class="table-wrap">
+      <table id="customersTable">
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Joined</th><th>Items claimed</th><th>Claimed</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
