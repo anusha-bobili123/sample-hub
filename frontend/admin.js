@@ -1,3 +1,5 @@
+import { apiUrl } from "./config.js";
+
 const token = localStorage.getItem("sh_token");
 
 // Not signed in as admin -> go to admin login.
@@ -33,7 +35,7 @@ function catLabel(key) {
 
 // --- Manage samples ---
 async function loadItems() {
-  const res = await fetch("/api/admin/items", { headers: { Authorization: `Bearer ${token}` } });
+  const res = await fetch(apiUrl("/api/admin/items"), { headers: { Authorization: `Bearer ${token}` } });
   if (!res.ok) return;
   const data = await res.json();
   CATEGORIES = data.categories;
@@ -81,7 +83,7 @@ document.getElementById("addForm").addEventListener("submit", async (e) => {
     remaining: Number(document.getElementById("newRemaining").value),
     icon: document.getElementById("newIcon").value.trim() || "🎁",
   };
-  const res = await fetch("/api/admin/items", { method: "POST", headers: authHeaders, body: JSON.stringify(body) });
+  const res = await fetch(apiUrl("/api/admin/items"), { method: "POST", headers: authHeaders, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
   if (res.ok) {
     document.getElementById("newTitle").value = "";
@@ -103,7 +105,7 @@ document.querySelector("#itemsTable tbody").addEventListener("click", async (e) 
     row.querySelectorAll(".cell").forEach((inp) => {
       body[inp.dataset.field] = inp.dataset.field === "remaining" ? Number(inp.value) : inp.value;
     });
-    const res = await fetch(`/api/admin/items/${encodeURIComponent(id)}`, { method: "PATCH", headers: authHeaders, body: JSON.stringify(body) });
+    const res = await fetch(apiUrl(`/api/admin/items/${encodeURIComponent(id)}`), { method: "PATCH", headers: authHeaders, body: JSON.stringify(body) });
     const data = await res.json().catch(() => ({}));
     itemMsg(res.ok ? "Saved." : (data.detail || "Save failed."), res.ok ? "success" : "error");
     if (res.ok) loadItems();
@@ -111,14 +113,14 @@ document.querySelector("#itemsTable tbody").addEventListener("click", async (e) 
 
   if (e.target.classList.contains("del")) {
     if (!confirm("Delete this sample? This cannot be undone.")) return;
-    const res = await fetch(`/api/admin/items/${encodeURIComponent(id)}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
+    const res = await fetch(apiUrl(`/api/admin/items/${encodeURIComponent(id)}`), { method: "DELETE", headers: { Authorization: `Bearer ${token}` } });
     itemMsg(res.ok ? "Deleted." : "Delete failed.", res.ok ? "success" : "error");
     if (res.ok) loadItems();
   }
 });
 
 async function load() {
-  const res = await fetch("/api/admin/overview", {
+  const res = await fetch(apiUrl("/api/admin/overview"), {
     headers: { Authorization: `Bearer ${token}` },
   });
 

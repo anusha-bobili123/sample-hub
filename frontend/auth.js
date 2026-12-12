@@ -1,4 +1,6 @@
 // Shared logic for the login and register pages.
+import { apiUrl } from "./config.js";
+
 function showMsg(text, type) {
   const el = document.getElementById("msg");
   el.textContent = text;
@@ -28,7 +30,7 @@ export function initAuthPage(mode) {
 
     const endpoint = mode === "login" ? "/api/login" : "/api/register";
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch(apiUrl(endpoint), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),

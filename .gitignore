@@ -11,6 +11,8 @@ frontend/dist/
 # Secrets & local data
 **/.env
 backend/data.json
+backend/data.db
+*.sqlite3
 
 # OS
 Thumbs.db

@@ -1,4 +1,6 @@
 // Dynamic home page: catalog comes from the backend, claims update live.
+import { apiUrl } from "./config.js";
+
 const token = () => localStorage.getItem("sh_token");
 
 function cardHtml(item) {
@@ -31,7 +33,7 @@ function sectionHtml(section) {
 async function loadCatalog() {
   const main = document.getElementById("sections");
   try {
-    const res = await fetch("/api/catalog");
+    const res = await fetch(apiUrl("/api/catalog"));
     const { sections } = await res.json();
 
     main.innerHTML = sections.map(sectionHtml).join("");
@@ -53,7 +55,7 @@ async function refreshAuthArea() {
     return;
   }
   try {
-    const res = await fetch("/api/me", { headers: { Authorization: `Bearer ${token()}` } });
+    const res = await fetch(apiUrl("/api/me"), { headers: { Authorization: `Bearer ${token()}` } });
     if (!res.ok) throw new Error();
     const { user } = await res.json();
     area.innerHTML = `<span>Hi, ${user.name}</span>
@@ -82,7 +84,7 @@ document.getElementById("sections").addEventListener("click", async (e) => {
 
   btn.disabled = true;
   btn.textContent = "Claiming…";
-  const res = await fetch("/api/claim", {
+  const res = await fetch(apiUrl("/api/claim"), {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${token()}` },
     body: JSON.stringify({ itemId: btn.dataset.id, itemTitle: btn.dataset.title }),
@@ -108,7 +110,7 @@ document.getElementById("sections").addEventListener("click", async (e) => {
 async function markClaimed() {
   if (!token()) return;
   try {
-    const res = await fetch("/api/claims", { headers: { Authorization: `Bearer ${token()}` } });
+    const res = await fetch(apiUrl("/api/claims"), { headers: { Authorization: `Bearer ${token()}` } });
     if (!res.ok) return;
     const { claims } = await res.json();
     const claimedIds = new Set(claims.map((c) => c.itemId));
